@@ -11,6 +11,7 @@
                 <span>{{ location }}</span>
             </div>
         </div>
+        <p style="margin-top: 20px; font-weight: bold; color: var(--accent-color);">ESTE ES UN MENSAJE NUEVO</p>
     </div>
 </section>
 
@@ -36,16 +37,15 @@
         <h2>Schedule</h2>
         <div class="timeline" id="schedule-container">
             {% for talk in talks %}
-            <div class="talk-card {{ 'break-card' if talk.is_break else '' }}" 
-                 data-title="{{ talk.title.lower() }}" 
-                 data-speakers="{{ talk.speakers|map(attribute='first_name')|join(' ')|lower }} {{ talk.speakers|map(attribute='last_name')|join(' ')|lower }}"
-                 data-categories="{{ talk.categories|join(' ')|lower }}">
-                
+            <div class="talk-card {{ 'break-card' if talk.is_break else '' }}" data-title="{{ talk.title.lower() }}"
+                data-speakers="{{ talk.speakers|map(attribute='first_name')|join(' ')|lower }} {{ talk.speakers|map(attribute='last_name')|join(' ')|lower }}"
+                data-categories="{{ talk.categories|join(' ')|lower }}">
+
                 <div class="time-col">
                     <span class="time">{{ talk.time }}</span>
                     <span class="duration">{{ talk.duration_minutes }} min</span>
                 </div>
-                
+
                 <div class="content-col">
                     <div class="talk-header">
                         <h3>{{ talk.title }}</h3>
@@ -57,9 +57,9 @@
                         </div>
                         {% endif %}
                     </div>
-                    
+
                     <p class="description">{{ talk.description }}</p>
-                    
+
                     {% if not talk.is_break and talk.speakers %}
                     <div class="speakers-list">
                         {% for speaker in talk.speakers %}
@@ -79,7 +79,7 @@
                 </div>
             </div>
             {% endfor %}
-            
+
             <div id="no-results" class="hidden">
                 <p>No talks found matching your search.</p>
             </div>
