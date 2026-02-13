@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Future of <span class="gradient-text">Cloud</span></h1>
+        <p class="subtitle">Join us for a day of innovation, learning, and networking.</p>
+        <div class="event-details">
+            <div class="detail-item">
+                <span class="icon">📍</span>
+                <span>{{ location }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search talks, speakers, or categories...">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Keynote">Keynote</button>
+            <button class="filter-btn" data-filter="Cloud">Cloud</button>
+            <button class="filter-btn" data-filter="AI">AI/ML</button>
+            <button class="filter-btn" data-filter="Data">Data</button>
+            <button class="filter-btn" data-filter="Security">Security</button>
+        </div>
+    </div>
+</section>
+
+<section class="schedule-section">
+    <div class="container">
+        <h2>Schedule</h2>
+        <div class="timeline" id="schedule-container">
+            {% for talk in talks %}
+            <div class="talk-card {{ 'break-card' if talk.is_break else '' }}" 
+                 data-title="{{ talk.title.lower() }}" 
+                 data-speakers="{{ talk.speakers|map(attribute='first_name')|join(' ')|lower }} {{ talk.speakers|map(attribute='last_name')|join(' ')|lower }}"
+                 data-categories="{{ talk.categories|join(' ')|lower }}">
+                
+                <div class="time-col">
+                    <span class="time">{{ talk.time }}</span>
+                    <span class="duration">{{ talk.duration_minutes }} min</span>
+                </div>
+                
+                <div class="content-col">
+                    <div class="talk-header">
+                        <h3>{{ talk.title }}</h3>
+                        {% if not talk.is_break %}
+                        <div class="tags">
+                            {% for cat in talk.categories %}
+                            <span class="tag">{{ cat }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <p class="description">{{ talk.description }}</p>
+                    
+                    {% if not talk.is_break and talk.speakers %}
+                    <div class="speakers-list">
+                        {% for speaker in talk.speakers %}
+                        <div class="speaker">
+                            <div class="speaker-avatar">
+                                {{ speaker.first_name[0] }}{{ speaker.last_name[0] }}
+                            </div>
+                            <div class="speaker-info">
+                                <span class="speaker-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
+                                <span class="speaker-role">{{ speaker.bio }}</span>
+                                <a href="{{ speaker.linkedin }}" target="_blank" class="linkedin-link">in</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            
+            <div id="no-results" class="hidden">
+                <p>No talks found matching your search.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
